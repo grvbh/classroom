@@ -1,6 +1,6 @@
 # PaiByTwo Classroom
 
-Interactive, topic-based science for Classes 6 to 12: 54 topics, 19 simulations, quizzes, past paper practice and one PDF presentation per topic.
+Interactive, topic-based science, mathematics and English for Classes 6 to 12: 110 topics (54 science, 33 mathematics, 23 English), 42 simulations, quizzes, past paper practice and one PDF presentation per topic.
 
 ## Open the portal
 
@@ -10,7 +10,7 @@ Turn it on in **Settings > Pages**: source **Deploy from a branch**, branch **ma
 
 ## Link straight to a topic
 
-Add the topic code to the address, for example `#p16` for Electric current and circuits. `#slides`, `#lab`, `#test` and `#papers` open those pages.
+Add the topic code to the address, for example `#p16` for Electric current and circuits, `#m10` for Quadratic equations or `#e02` for Tenses. `#slides`, `#lab`, `#test` and `#papers` open those pages.
 
 ## Files
 
@@ -18,10 +18,10 @@ Add the topic code to the address, for example `#p16` for Electric current and c
 | --- | --- |
 | `index.html` | Page and styles |
 | `app.js` | Screens, quizzes and search |
-| `sims.js` | Simulations |
+| `sims.js`, `sims2.js` | Simulations |
 | `data.json` | Lessons, questions and answers |
 | `slides.json` | Which PDF belongs to each topic, and the page where each section starts |
-| `slides/` | 54 PDF presentations |
+| `slides/` | 110 PDF presentations |
 | `fig/` | Diagrams |
 
 To replace a presentation, upload a PDF with the same file name to `slides/`. If its page order changes, update that topic in `slides.json`.
