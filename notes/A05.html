@@ -1,0 +1,42 @@
+<ol class="ntoc"><li><button data-n="0">First steps</button><small>Classes 9–10</small></li><li><button data-n="1">Choosing</button><small>Classes 9–10</small></li><li><button data-n="2">Repeating</button><small>Classes 9–10</small></li><li><button data-n="3">Lists, dictionaries, functions</button><small>Classes 9–10</small></li><li><button data-n="4">Libraries for AI</button><small>Classes 11–12</small></li><li><button data-n="5">Finding errors</button><small>Classes 9–10</small></li><li><button data-n="6">Practice problems with answers</button><small>All levels</small></li></ol><section class="nsec" id="n0"><h3>1. First steps <small>Classes 9–10</small></h3><p><b>Python</b> is read by people and run by machines, one line after another. Try it at a computer: reading code is not enough.</p><div class="ntab" tabindex="0"><table><tr><th>Type</th><th>Example</th><th>Note</th></tr><tr><td>int</td><td>7</td><td>whole number</td></tr><tr><td>float</td><td>3.5</td><td>with decimals</td></tr><tr><td>str</td><td>"Rohtak"</td><td>text in quotes</td></tr><tr><td>bool</td><td>True</td><td>yes or no</td></tr></table></div><p>A <b>variable</b> is a name for a value. One = stores, two == compares.</p><pre class="ncode" tabindex="0"><code>name = input(&quot;Your name: &quot;)
+age = int(input(&quot;Your age: &quot;))   # input() always gives text
+print(&quot;Hello&quot;, name, &quot;- next year you will be&quot;, age + 1)</code></pre><div class="ntab" tabindex="0"><table><tr><th>Operator</th><th>Meaning</th><th>With 17 and 5</th></tr><tr><td>/</td><td>divide</td><td>3.4</td></tr><tr><td>//</td><td>whole part</td><td>3</td></tr><tr><td>%</td><td>remainder</td><td>2</td></tr><tr><td>two stars</td><td>power</td><td>17 to the power 5</td></tr></table></div><div class="nex"><p><b>Solved example.</b> What does print(10 + 3 * 2) show, and print((10 + 3) * 2)?</p><ol><li>× before +: 16.</li><li>Brackets first: 26.</li></ol></div></section><section class="nsec" id="n1"><h3>2. Choosing <small>Classes 9–10</small></h3><figure class="nfig"><img src="notes/fig/codeflow.svg" alt="How a choice is made in a program." loading="lazy" width="472" height="185"><figcaption>How a choice is made in a program.</figcaption></figure><p>Lines inside a block are <b>indented</b> by four spaces. Python checks from the top and takes the first test that is true, so put the highest limit first.</p><pre class="ncode" tabindex="0"><code>marks = 72
+if marks &gt;= 90:
+    grade = &quot;A&quot;
+elif marks &gt;= 60:
+    grade = &quot;B&quot;
+else:
+    grade = &quot;C&quot;
+print(grade)        # B</code></pre><p>Join tests with <b>and, or, not</b>: if age &gt;= 13 and age &lt;= 19.</p><div class="nex"><p><b>Solved example.</b> A shop gives 10% off above ₹1000. Write the program and find the bill for ₹1500.</p><ol><li>total = 1500</li><li>if total &gt; 1000: total = total * 0.9</li><li>print(total) shows 1350.0.</li></ol></div></section><section class="nsec" id="n2"><h3>3. Repeating <small>Classes 9–10</small></h3><p><b>for</b> when we know how often, <b>while</b> when we wait for something. range(1, 6) gives 1, 2, 3, 4, 5: the last is left out.</p><pre class="ncode" tabindex="0"><code>for i in range(1, 6):
+    print(7, &quot;x&quot;, i, &quot;=&quot;, 7 * i)
+
+n = 3
+while n &gt; 0:
+    print(n)
+    n = n - 1       # without this line the loop never ends
+print(&quot;Go!&quot;)</code></pre><div class="nex"><p><b>Solved example.</b> total = 0; the loop "for i in range(1, 5)" does total = total + i. Trace it.</p><ol><li>i = 1, 2, 3, 4.</li><li>total = 1, 3, 6, 10.</li><li>print(total) after the loop shows 10 once.</li></ol></div></section><section class="nsec" id="n3"><h3>4. Lists, dictionaries, functions <small>Classes 9–10</small></h3><p>A <b>list</b> keeps many values in order. Counting begins at 0, and -1 is the last. A <b>dictionary</b> keeps pairs. A <b>function</b> is a named piece of work that you can use again.</p><pre class="ncode" tabindex="0"><code>marks = [72, 85, 64]
+print(marks[0], marks[-1])      # 72 64
+marks.append(90)
+print(len(marks), max(marks))   # 4 90
+
+pupil = {&quot;name&quot;: &quot;Asha&quot;, &quot;class&quot;: 9}
+print(pupil[&quot;class&quot;])           # 9
+
+def mean(values):
+    total = 0
+    for v in values:
+        total = total + v
+    return total / len(values)
+
+print(mean([72, 85, 64]))       # 73.66666666666667</code></pre><details><summary>Check yourself: What does "5" + "5" give?</summary><p class="ans">"55", as texts are joined. int("5") + int("5") gives 10.</p></details></section><section class="nsec" id="n4"><h3>5. Libraries for AI <small>Classes 11–12</small></h3><div class="ntab" tabindex="0"><table><tr><th>Library</th><th>For</th></tr><tr><td>NumPy</td><td>fast arrays and matrices</td></tr><tr><td>Pandas</td><td>tables: read, describe, clean</td></tr><tr><td>Matplotlib</td><td>charts</td></tr><tr><td>scikit-learn</td><td>classic machine learning</td></tr><tr><td>OpenCV</td><td>images</td></tr></table></div><p>A whole small AI project in a few lines. It learns to name an iris flower from four measurements:</p><pre class="ncode" tabindex="0"><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=1)
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X_train, y_train)          # learn
+p = model.predict(X_test)            # answer for new flowers
+print(accuracy_score(y_test, p))</code></pre><div class="nex"><p><b>Solved example.</b> What does each part do?</p><ol><li>X holds the measurements (features), y the kinds (labels).</li><li>One fifth is kept for the test.</li><li>fit learns, predict answers, and the score compares with the truth.</li></ol></div></section><section class="nsec" id="n5"><h3>6. Finding errors <small>Classes 9–10</small></h3><div class="ntab" tabindex="0"><table><tr><th>Error</th><th>Meaning</th><th>Example</th></tr><tr><td>Syntax</td><td>Python cannot read it</td><td>missing colon</td></tr><tr><td>Run-time</td><td>stops midway</td><td>dividing by zero</td></tr><tr><td>Logical</td><td>runs, but the answer is wrong</td><td>+ in place of *</td></tr></table></div><p>Read the last line of the message first, print values in between, and test with easy numbers.</p></section><section class="nsec" id="n6"><h3>7. Practice problems with answers</h3><p>Write your answer first, then open the solution.</p><details><summary>1. What is 23 % 6? <small>Classes 9–10</small></summary><p class="ans">5.</p></details><details><summary>2. Which are wrong as variable names: total1, 1total, my-mark? <small>Classes 9–10</small></summary><p class="ans">1total and my-mark.</p></details><details><summary>3. How often does a loop over range(0, 10, 3) run? <small>Classes 9–10</small></summary><p class="ans">Four times: 0, 3, 6, 9.</p></details><details><summary>4. m = [4, 8, 15]. Give m[1] and m[-1]. <small>Classes 9–10</small></summary><p class="ans">8 and 15.</p></details><details><summary>5. Write a test for an even number n. <small>Classes 9–10</small></summary><p class="ans">if n % 2 == 0:</p></details><details><summary>6. What does dropna() do to a Pandas table? <small>Classes 11–12</small></summary><p class="ans">It leaves out rows with missing values.</p></details></section>
