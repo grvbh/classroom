@@ -30,4 +30,4 @@ Independent study material. Not published or endorsed by NCERT, CBSE or KVS.
 
 ## Full notes
 
-`notes/` holds detailed notes for all 21 Physics topics: a web version (`P02.html`), a PDF and diagrams. `notes/index.json` lists the topics that have them; a topic page shows its notes by itself when it is listed there.
+`notes/` holds detailed notes for all 169 topics in eight subjects: a web version (`P02.html`), a PDF and diagrams. `notes/index.json` lists the topics that have them; a topic page shows its notes by itself when it is listed there.
