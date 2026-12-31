@@ -27,3 +27,7 @@ Add the topic code to the address, for example `#p16` for Electric current and c
 To replace a presentation, upload a PDF with the same file name to `slides/`. If its page order changes, update that topic in `slides.json`.
 
 Independent study material. Not published or endorsed by NCERT, CBSE or KVS.
+
+## Full notes
+
+`notes/` holds detailed notes for all 21 Physics topics: a web version (`P02.html`), a PDF and diagrams. `notes/index.json` lists the topics that have them; a topic page shows its notes by itself when it is listed there.
